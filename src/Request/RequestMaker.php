@@ -5,6 +5,7 @@ namespace SlevomatZboziApi\Request;
 use GuzzleHttp\ClientInterface;
 use GuzzleHttp\Exception\RequestException;
 use GuzzleHttp\Psr7\Request;
+use GuzzleHttp\Psr7\Utils;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 use SlevomatZboziApi\Response\ResponseErrorException;
@@ -12,7 +13,6 @@ use SlevomatZboziApi\Response\ResponseParsingErrorException;
 use SlevomatZboziApi\Response\ZboziApiResponse;
 use SlevomatZboziApi\Type\TypeValidator;
 use SlevomatZboziApi\ZboziApiLogger;
-use function GuzzleHttp\Psr7\stream_for;
 use function json_decode;
 use function json_encode;
 use function json_last_error;
@@ -74,7 +74,7 @@ class RequestMaker
 				self::HEADER_API_SECRET => $this->apiSecret,
 				self::HEADER_USER_AGENT => sprintf('SlevomatZboziApiClient/PHP %s', PHP_VERSION),
 			],
-			$body === null ? null : stream_for(json_encode($body)),
+			$body === null ? null : Utils::streamFor(json_encode($body)),
 		);
 
 		$options = [
